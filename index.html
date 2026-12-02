@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Eduarda Marques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, sóbrio: o portfólio de quem faz software que mostra as provas
+   IDEA o mural de uma redação de checagem: recortes presos por um fio vermelho, cada projeto com o seu desenho técnico
+   PICTURE três recortes inclinados (as respostas dos produtos) ligados por um fio que se desenha ao carregar; abaixo, pipeline, fatura e grade de participantes
+   COLOUR branco e tinta #121212; faixa ardósia #2e6f8e de ponta a ponta; vermelho #e3120b como acento; painéis #e3ecf0; noite #10191e
+   TYPE Source Serif 4 600/700 nos títulos + Inter no texto
+   LAYOUT laptop: nome grande no topo, mural numa faixa ardósia de largura total, projetos em duas colunas com o desenho à esquerda; telefone: tudo em uma coluna, recortes retos */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#4a5459,#a9b6bc);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#7cc0de);--board:light-dark(#2e6f8e,#16313d);--pan:light-dark(#e3ecf0,#18252c);--card:light-dark(#ffffff,#1f2f37);--rule:light-dark(#c9d5db,#2c3d46);--paper:light-dark(#fbfcfd,#22343d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--sl);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;min-height:56px}
+.tab{background:var(--red);color:#fff;font-weight:600;padding:6px 10px;text-decoration:none;font-size:15px}
+nav .links{display:flex;flex-wrap:wrap;gap:0 20px;margin-left:auto}
+nav .links a{color:var(--ink);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+nav .links a:hover{border-color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22em);gap:20px 56px;align-items:end;padding-bottom:40px}
+.hero h1{font-size:clamp(44px,7.4vw,92px);font-weight:700;line-height:.98}
+.hero h1 span{display:block;color:var(--mut);font-weight:400}
+.lede{font-size:clamp(18px,1.8vw,20px);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;color:var(--mut);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:background .15s,color .15s}
+.btn.on{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.on:hover{background:var(--ink);border-color:var(--ink)}
+.board{background:var(--board);color:#fff;padding-top:56px}
+.clips{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-top:28px}
+.thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.thread path{fill:none;stroke:var(--red);stroke-width:2.5}
+.thread circle{fill:var(--red);stroke:#fff;stroke-width:2}
+.pc{position:relative;z-index:1;background:var(--card);color:var(--ink);padding:22px 20px 18px;display:flex;flex-direction:column;gap:12px;text-decoration:none;box-shadow:7px 7px 0 rgba(0,0,0,.22);transition:transform .25s}
+.pc:nth-child(2){transform:rotate(-1.6deg)}
+.pc:nth-child(3){transform:rotate(1.2deg) translateY(10px)}
+.pc:nth-child(4){transform:rotate(-.7deg)}
+.pc:hover{transform:rotate(0) translateY(-4px)}
+.pc .who{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);border-bottom:2px solid var(--ink);padding-bottom:8px}
+.pc .who b{color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:18px}
+.pc h3{font-size:23px}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.meter i{height:14px;background:var(--pan)}
+.meter i.f{background:var(--red)}
+.ml{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.src{list-style:none;margin:0;padding:0;font-size:14px}
+.src li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--rule)}
+.t{font-weight:600;white-space:nowrap}
+.t.c{color:var(--red)}
+.t.r{color:var(--mut)}
+.t.k{color:var(--sl)}
+.lv{display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid currentColor;font-size:12px;margin-right:7px;flex:none}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:48px;font-weight:700;line-height:1}
+.big small{font-size:18px;color:var(--mut);font-weight:400}
+.bar{height:14px;background:var(--pan);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--sl)}
+.bar b{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--red)}
+.board .note{font-size:13px;margin:34px 0 0;color:#d8e7ee}
+.sec h2{font-size:clamp(34px,4.4vw,52px);max-width:20ch}
+.sec .intro{max-width:64ch;color:var(--mut);margin-top:14px;font-size:17px}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding-block:44px;border-top:2px solid var(--ink)}
+.proj:first-of-type{margin-top:36px}
+.proj h3{font-size:clamp(30px,3.4vw,40px)}
+.proj .ctx{color:var(--mut);font-size:15px;margin-top:10px}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:16px 0 0;font-size:15px}
+.facts dt{color:var(--mut)}
+.facts dd{margin:0;font-weight:500}
+.plinks{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;font-size:15px;font-weight:600}
+.plinks a{min-height:44px;display:inline-flex;align-items:center}
+.role{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(20px,2vw,23px);line-height:1.35;margin-bottom:16px}
+.role b{color:var(--red);font-weight:600}
+ul.did{list-style:none;margin:0 0 18px;padding:0}
+ul.did li{padding:9px 0 9px 22px;border-top:1px solid var(--rule);position:relative}
+ul.did li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;background:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:4px 10px;background:var(--pan);white-space:nowrap}
+.fig{margin-top:24px;background:var(--pan);padding:20px}
+.fig figcaption{font-size:13px;color:var(--mut);margin-top:12px}
+.pipe{list-style:none;margin:0;padding:0;position:relative}
+.pipe::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:3px;background:var(--sl)}
+.pipe li{position:relative;padding:5px 0 5px 34px;font-size:15px}
+.pipe li::before{content:"";position:absolute;left:3px;top:10px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--sl)}
+.pipe li:last-child::before{background:var(--red);border-color:var(--red)}
+.pipe b{font-weight:600}
+.pipe span{color:var(--mut)}
+.inv{width:100%;height:auto;display:block}
+.inv .pp{fill:var(--paper);stroke:var(--rule)}
+.inv .ln{fill:var(--rule)}
+.inv .hd{fill:var(--sl)}
+.inv text{font:600 13px Inter,sans-serif}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+.dots i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--sl) 22%,transparent)}
+.dots i.f{background:var(--sl)}
+.dots i.m{outline:3px solid var(--red);outline-offset:1px}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g{background:#24182e;color:#fff4e6;padding:18px;display:flex;flex-direction:column;gap:10px}
+.g svg{width:100%;height:110px;display:block}
+.g b{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:600;line-height:1.1}
+.g span{font-size:14px;color:#e6d8e8}
+.prinband{background:var(--pan)}
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin-top:32px}
+.prin div{padding:20px 0;border-top:2px solid var(--ink)}
+.prin h3{font-size:22px;margin-bottom:8px}
+.prin p{color:var(--mut);font-size:15px;margin:0}
+.prin q{color:var(--ink);quotes:"“" "”"}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px}
+.skills h3{font-size:21px;padding-bottom:10px;border-bottom:3px solid var(--red);margin-bottom:6px}
+.skills ul{list-style:none;margin:0;padding:0;font-size:15px}
+.skills li{padding:7px 0;border-bottom:1px solid var(--rule)}
+.contact{background:var(--ink);color:var(--bg);display:grid}
+.contact .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.contact h2{font-size:clamp(40px,6vw,76px);font-weight:700}
+.contact p{max-width:52ch;font-size:18px;margin-top:16px;opacity:.85}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn.on{color:#fff}
+.contact .btn:hover{background:var(--bg);color:var(--ink)}
+footer{background:var(--ink);color:var(--bg);border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);padding:18px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;opacity:.8}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.thread path.go{stroke-dasharray:var(--len);animation:draw 1.6s ease-out .3s both}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.clips{grid-template-columns:minmax(0,1fr);gap:22px}.thread{display:none}.pc,.pc:nth-child(n){transform:none}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.prin{grid-template-columns:repeat(2,minmax(0,1fr))}.games{grid-template-columns:minmax(0,1fr)}.g{flex-direction:row;align-items:center}.g svg{width:96px;height:80px;flex:none}}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{margin-left:0;gap:0 16px}.skills,.prin{grid-template-columns:minmax(0,1fr)}.big{font-size:38px}.board{padding-top:36px}.dots{gap:3px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pc,.btn{transition:none}.pc:hover{transform:none}.thread path.go{animation:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Seções">
+  <div class="wrap">
+    <a class="tab" href="#topo">Maria Eduarda</a>
+    <div class="links">
+      <a href="#projetos">Projetos</a>
+      <a href="#como-trabalho">Como trabalho</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="topo">
+  <h1>Maria Eduarda <span>Denis Duarte Marques</span></h1>
+  <div>
+    <p class="lede">Estudante de Engenharia de Software na UnB, no campus do Gama. Construo produtos que mostram de onde vem cada resposta: do requisito escrito com o cliente ao código testado, com as fontes à vista de quem usa.</p>
+    <div class="meta"><span>Brasília, DF</span><span>Requisitos e produto</span><span>IA e extração de documentos</span><span>Full stack</span></div>
+    <div class="btns">
+      <a class="btn on" href="#projetos">Ver projetos</a>
+      <a class="btn" href="https://github.com/mariadenis">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section class="band board" aria-label="O que cada projeto entrega">
+  <div class="wrap">
+    <div class="clips" id="clips">
+      <svg class="thread" id="thread" aria-hidden="true"></svg>
+      <a class="pc" href="#checa-ai">
+        <div class="who"><b>Checa AI</b><span>robô no Telegram</span></div>
+        <h3>Propensão de ser desinformação: alta</h3>
+        <div class="meter" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div>
+        <div class="ml"><span>baixa</span><span>média</span><span>alta</span><span>indet.</span></div>
+        <ul class="src">
+          <li><span>Agência de checagem A</span><span class="t c">contesta</span></li>
+          <li><span>Agência de checagem B</span><span class="t c">contesta</span></li>
+          <li><span>Portal de notícias C</span><span class="t r">só relata</span></li>
+        </ul>
+      </a>
+      <a class="pc" href="#fatura-aberta">
+        <div class="who"><b>Fatura Aberta</b><span>cartão de decisão</span></div>
+        <h3>Sua fatura de energia, item por item</h3>
+        <ul class="src">
+          <li><span><span class="lv t k">A</span>Leituras e consumo</span><span class="t k">confere</span></li>
+          <li><span><span class="lv t k">A</span>ICMS da alíquota impressa</span><span class="t k">confere</span></li>
+          <li><span><span class="lv t c">B</span>Tarifa de energia</span><span class="t c">diverge</span></li>
+          <li><span><span class="lv t r">C</span>Item sem explicação</span><span class="t r">esclarecer</span></li>
+        </ul>
+      </a>
+      <a class="pc" href="#cybersetor">
+        <div class="who"><b>CyberSetor</b><span>meta do edital</span></div>
+        <h3>Participantes únicos no período</h3>
+        <div class="big">132 <small>de 200</small></div>
+        <div class="bar" aria-hidden="true"><i style="width:66%"></i><b style="left:75%"></b></div>
+        <div class="ml"><span>66% atingido</span><span>esperado hoje: 75%</span></div>
+        <ul class="src"><li><span>Situação</span><span class="t c">em risco</span></li></ul>
+      </a>
+    </div>
+    <p class="note">Os recortes reproduzem o formato da resposta de cada produto, com valores de exemplo.</p>
+  </div>
+</section>
+
+<section class="band sec" id="projetos">
+  <div class="wrap">
+    <h2>Três produtos, um mesmo cuidado: nada de veredito sem prova</h2>
+    <p class="intro">Projetos em equipe, todos públicos, com documentação, integração contínua e revisão em pares.</p>
+
+    <article class="proj" id="checa-ai">
+      <div>
+        <h3>Checa AI</h3>
+        <p class="ctx">Assistente de checagem de fatos em português, feito por uma equipe de seis pessoas para um desafio sobre como distinguir fatos, evidências e opiniões.</p>
+        <dl class="facts">
+          <dt>Quando</dt><dd>set. a nov. de 2026</dd>
+          <dt>Meu papel</dt><dd>Requisitos, produto e integrações</dd>
+          <dt>Entregas</dt><dd>12 pull requests</dd>
+        </dl>
+        <figure class="fig">
+          <ol class="pipe">
+            <li><b>Recebimento</b> <span>texto, título ou link</span></li>
+            <li><b>Afirmações</b> <span>o que dá para verificar</span></li>
+            <li><b>Base de checagens</b> <span>22 mil, de 9 agências</span></li>
+            <li><b>Busca na web</b> <span>só quando a base não basta</span></li>
+            <li><b>Leitura e julgamento</b> <span>trecho citado e conferido</span></li>
+            <li><b>Propensão</b> <span>regra fixa, sem veredito</span></li>
+          </ol>
+          <figcaption>O caminho de cada consulta, em seis etapas.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <p class="role">A pessoa envia texto, título ou link de uma notícia e recebe a <b>propensão</b> de ser desinformação, com as fontes que confirmam, contestam ou só relatam a afirmação.</p>
+        <ul class="did">
+          <li>Escrevi a engenharia de requisitos e de produto de IA, com um verificador automático de rastreabilidade entre os documentos.</li>
+          <li>Propus a linguagem de "propensão" no lugar de "é falso" ou "é verdade", regra que hoje os testes automatizados verificam.</li>
+          <li>Integrei a Google Fact Check API e montei a base histórica com cerca de 22 mil checagens de 9 agências brasileiras.</li>
+          <li>Trabalhei na confiabilidade das fontes, no modelo de linguagem local e na simulação de usuários para avaliar o robô.</li>
+          <li>Criei e publiquei o site do projeto (Jekyll no GitHub Pages), com sincronização dos documentos e testes visuais em Playwright.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>LLMs</span><span>Telegram Bot</span><span>Google Fact Check API</span><span>GitHub Actions</span><span>Jekyll</span><span>Playwright</span></div>
+        <div class="plinks">
+          <a href="https://mariadenis.github.io/crosscheckbr-site/">Site do projeto</a>
+          <a href="https://github.com/thiago-cg/Checa-AI">Repositório</a>
+          <a href="https://t.me/fn_tic_bot">Robô no Telegram</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="fatura-aberta">
+      <div>
+        <h3>Fatura Aberta</h3>
+        <p class="ctx">Verificador aberto e auditável de faturas de energia residencial da Neoenergia Brasília, feito numa residência em software com a equipe organizada por frentes.</p>
+        <dl class="facts">
+          <dt>Quando</dt><dd>out. a dez. de 2026</dd>
+          <dt>Meu papel</dt><dd>Líder da frente de extração documental e multimodal; revisora da frente de plataforma e segurança</dd>
+        </dl>
+        <figure class="fig">
+          <svg class="inv" viewBox="0 0 340 230" role="img" aria-label="Fatura com os itens marcados pelos níveis de evidência A, B e C">
+            <path class="pp" d="M20 10h220l24 24v186H20z"/>
+            <path d="M240 10v24h24" fill="none" stroke="var(--rule)"/>
+            <rect class="hd" x="36" y="26" width="120" height="14"/>
+            <rect class="ln" x="36" y="50" width="180" height="6"/><rect class="ln" x="36" y="62" width="140" height="6"/>
+            <g id="rows"></g>
+            <g fill="var(--ink)"><rect x="36" y="196" width="3" height="14"/><rect x="42" y="196" width="1.5" height="14"/><rect x="46" y="196" width="4" height="14"/><rect x="53" y="196" width="2" height="14"/><rect x="58" y="196" width="3" height="14"/><rect x="64" y="196" width="1.5" height="14"/><rect x="68" y="196" width="4" height="14"/><rect x="75" y="196" width="2" height="14"/></g>
+          </svg>
+          <figcaption>A: conta feita com os dados da própria fatura. B: diverge da tabela oficial da ANEEL. C: vira pedido de esclarecimento.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <p class="role">A pessoa envia o PDF ou a foto da fatura e recebe um cartão que diz, item por item, se a cobrança <b>confere com as normas</b> da ANEEL, citando ato e artigo.</p>
+        <ul class="did">
+          <li>Construí o parser de PDF com os rótulos reais da fatura e o script que mapeia os layouts de fatura localmente.</li>
+          <li>Fiz a leitura da foto da fatura com um modelo de visão rodando localmente, sempre com confirmação do usuário, e o medidor de acurácia por campo.</li>
+          <li>Criei o conversor que transforma normas em PDF ou HTML (como a REN 1.000) em itens do corpus consultado pelo sistema.</li>
+          <li>Levei para o Next.js o sistema visual desenhado no Figma e liguei a tela à API de análise.</li>
+          <li>Escrevi as personas e o mapa de stakeholders do produto.</li>
+        </ul>
+        <div class="chips"><span>Python 3.12</span><span>FastAPI</span><span>pypdf</span><span>Modelo de visão local</span><span>Next.js</span><span>MkDocs</span><span>gitleaks</span></div>
+        <div class="plinks">
+          <a href="https://grupo-8-residencia.github.io/Fatura-Aberta/">Documentação</a>
+          <a href="https://github.com/grupo-8-residencia/Fatura-Aberta">Repositório</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="cybersetor">
+      <div>
+        <h3>CyberSetor</h3>
+        <p class="ctx">Sistema de gestão de atividades e metas para o Instituto No Setor, feito na disciplina de Requisitos de Software da UnB em parceria de extensão com o instituto.</p>
+        <dl class="facts">
+          <dt>Quando</dt><dd>set. a dez. de 2026</dd>
+          <dt>Meu papel</dt><dd>Requisitos, processo e desenvolvimento full stack</dd>
+          <dt>Entregas</dt><dd>mais de 120 commits</dd>
+        </dl>
+        <figure class="fig">
+          <div class="dots" id="dots" role="img" aria-label="200 vagas da meta, 132 preenchidas"></div>
+          <figcaption>Cada ponto é um participante da meta de um edital: 132 de 200 já vieram; o contorno vermelho marca o esperado até hoje. Valores de exemplo.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <p class="role">O sistema junta inscrição, chamada em campo e prestação de contas, e mostra <b>em tempo real</b> se as metas dos editais públicos vão ser cumpridas.</p>
+        <ul class="did">
+          <li>Desenvolvi na API (NestJS e Prisma) o cadastro de modalidades e a configuração das inscrições com link público.</li>
+          <li>Fiz o formulário público de inscrição sem conta, com aviso de uso de dados, responsável legal para menores e limite de envios por IP.</li>
+          <li>Construí as telas correspondentes no Next.js, cobertas por testes de ponta a ponta e testes visuais.</li>
+          <li>Registrei os ritos do ScrumXP, as lições aprendidas de cada unidade e a validação final com o instituto em 30/11/2026.</li>
+        </ul>
+        <div class="chips"><span>TypeScript</span><span>NestJS</span><span>Prisma</span><span>PostgreSQL</span><span>Next.js</span><span>Tailwind</span><span>Jest</span><span>Playwright</span></div>
+        <div class="plinks">
+          <a href="https://mdsreq-fga-unb.github.io/REQ-2026.2-T02-CyberSetor/">Documentação</a>
+          <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-CyberSetor">Repositório</a>
+          <a href="https://youtu.be/xnJX9y0gKkI">Vídeo da unidade 2</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="jogos">
+      <div>
+        <h3>Jogos educativos</h3>
+        <p class="ctx">Experimentos pessoais: jogos curtos sobre saúde para o celular, instaláveis como aplicativo (PWA) e feitos em HTML e JavaScript puros.</p>
+        <div class="plinks"><a href="https://github.com/mariadenis/gameteste">Repositório</a></div>
+      </div>
+      <div class="games">
+        <div class="g"><svg viewBox="0 0 160 110" aria-hidden="true"><circle cx="80" cy="58" r="46" fill="#f39285"/><circle cx="74" cy="56" r="26" fill="#48e5db"/><circle cx="66" cy="50" r="4" fill="#24182e"/><circle cx="82" cy="50" r="4" fill="#24182e"/><path d="M62 64q12 10 24 0" stroke="#24182e" stroke-width="3" fill="none"/><circle cx="122" cy="34" r="10" fill="#8e61c5"/><circle cx="132" cy="80" r="7" fill="#8e61c5"/></svg><div><b>Macrófago Comilão</b><br><span>Uma célula de defesa que engole vírus.</span></div></div>
+        <div class="g"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="30" y="10" width="100" height="90" fill="none" stroke="#48e5db" stroke-width="4"/><g fill="#8e61c5"><circle cx="80" cy="55" r="12"/><circle cx="104" cy="40" r="7"/><circle cx="58" cy="76" r="6"/><circle cx="146" cy="30" r="7" fill="#f39285"/></g></svg><div><b>Contenção</b><br><span>Segurar o avanço de um surto.</span></div></div>
+        <div class="g"><svg viewBox="0 0 160 110" aria-hidden="true"><g fill="#f39285" opacity=".5"><circle cx="30" cy="30" r="9"/><circle cx="130" cy="86" r="9"/><circle cx="124" cy="24" r="7"/></g><circle cx="70" cy="50" r="30" fill="none" stroke="#fff4e6" stroke-width="5"/><path d="M92 72l26 26" stroke="#fff4e6" stroke-width="8" stroke-linecap="round"/><circle cx="70" cy="50" r="11" fill="#8e61c5"/></svg><div><b>Cadê o HPV?</b><br><span>Esconde-esconde sobre prevenção.</span></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band sec prinband" id="como-trabalho">
+  <div class="wrap">
+    <h2>Como eu trabalho</h2>
+    <p class="intro">Princípios que repeti nos três projetos e que estão escritos no código, não só na apresentação.</p>
+    <div class="prin">
+      <div><h3>Mostrar a prova, não dar sentença</h3><p>O Checa AI <q>nunca diz que algo é falso ou verdade</q>; o Fatura Aberta nunca diz <q>ilegal</q>. Os dois mostram as fontes e devolvem a decisão a quem usa.</p></div>
+      <div><h3>Privacidade desde o primeiro commit</h3><p>Fatura real nunca entra no Git, um hook bloqueia PDFs e o gitleaks procura segredos. No CyberSetor, a inscrição avisa como os dados serão usados.</p></div>
+      <div><h3>Requisito rastreável até a entrega</h3><p>Histórias de usuário ligadas às issues, aos pull requests e aos testes, com verificadores automáticos de rastreabilidade na documentação.</p></div>
+      <div><h3>Pull requests pequenos e revisados</h3><p>Gitflow, Conventional Commits em português e revisão em pares antes de integrar, com CI barrando o que quebra.</p></div>
+      <div><h3>Validar com quem vai usar</h3><p>Reuniões de validação com o Instituto No Setor, simulação de usuários no Checa AI e medição de acurácia antes de prometer números.</p></div>
+      <div><h3>Documentar como parte do produto</h3><p>Sites de documentação em MkDocs e Jekyll, publicados no GitHub Pages e mantidos junto com o código.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="habilidades">
+  <div class="wrap">
+    <h2>Habilidades</h2>
+    <div class="skills">
+      <div><h3>Requisitos e produto</h3><ul><li>Elicitação e histórias de usuário</li><li>BPMN e priorização de MVP</li><li>Personas e stakeholders</li><li>Produto de IA</li><li>Scrum e XP</li></ul></div>
+      <div><h3>Back-end e dados</h3><ul><li>Python e FastAPI</li><li>TypeScript e NestJS</li><li>PostgreSQL e Prisma</li><li>Extração de PDF e imagem</li><li>LLMs e modelos locais</li></ul></div>
+      <div><h3>Front-end</h3><ul><li>React e Next.js</li><li>Tailwind CSS</li><li>Do Figma ao código</li><li>PWA</li><li>HTML, CSS e JavaScript</li></ul></div>
+      <div><h3>Qualidade e entrega</h3><ul><li>Jest, pytest e Playwright</li><li>Testes visuais</li><li>GitHub Actions e Docker</li><li>pre-commit e gitleaks</li><li>MkDocs e GitHub Pages</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Vamos conversar</h2>
+      <p>Procuro equipes que levem a sério requisitos, privacidade e software que se explica para quem usa.</p>
+    </div>
+    <div class="btns">
+      <a class="btn on" href="https://github.com/mariadenis">github.com/mariadenis</a>
+      <a class="btn" href="#topo">Voltar ao início</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Maria Eduarda Denis Duarte Marques</span><span>Engenharia de Software, UnB</span></div>
+</footer>
+
+<script>
+{
+  const rowsData = [
+    {y: 86, w: 150, lv: 'A', c: 'var(--sl)', s: 'confere'},
+    {y: 112, w: 120, lv: 'A', c: 'var(--sl)', s: 'confere'},
+    {y: 138, w: 160, lv: 'B', c: 'var(--red)', s: 'diverge'},
+    {y: 164, w: 110, lv: 'C', c: 'var(--mut)', s: 'esclarecer'}
+  ];
+  const rows = document.getElementById('rows');
+  rows.innerHTML = rowsData.map(r =>
+    `<rect class="ln" x="36" y="${r.y}" width="${r.w}" height="7"/>` +
+    `<rect x="208" y="${r.y - 6}" width="20" height="20" fill="none" stroke="${r.c}" stroke-width="2"/>` +
+    `<text x="218" y="${r.y + 9}" text-anchor="middle" fill="${r.c}">${r.lv}</text>` +
+    `<line x1="230" y1="${r.y + 4}" x2="266" y2="${r.y + 4}" stroke="${r.c}" stroke-width="1.5"/>` +
+    `<text x="270" y="${r.y + 9}" fill="${r.c}">${r.s}</text>`
+  ).join('');
+
+  const dots = document.getElementById('dots');
+  const total = 200, done = 132, expected = 150;
+  dots.innerHTML = Array.from({length: total}, (_, i) =>
+    `<i class="${i < done ? 'f' : ''}${i === expected - 1 ? ' m' : ''}"></i>`).join('');
+
+  const clips = document.getElementById('clips');
+  const svg = document.getElementById('thread');
+  let drawn = false;
+  const drawThread = () => {
+    const cards = [...clips.querySelectorAll('.pc')];
+    if (getComputedStyle(svg).display === 'none' || !cards.length) return;
+    const box = clips.getBoundingClientRect();
+    const pts = cards.map(c => {
+      const r = c.getBoundingClientRect();
+      return [r.left - box.left + r.width / 2, r.top - box.top + 6];
+    });
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      d += ` Q${(x0 + x1) / 2} ${Math.min(y0, y1) - 34} ${x1} ${y1}`;
+    }
+    svg.innerHTML = `<path d="${d}"/>` + pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="7"/>`).join('');
+    const path = svg.querySelector('path');
+    if (!drawn) {
+      path.style.setProperty('--len', path.getTotalLength());
+      path.classList.add('go');
+      drawn = true;
+    }
+  };
+  const threadObserver = new ResizeObserver(drawThread);
+  threadObserver.observe(clips);
+  if (document.fonts) document.fonts.ready.then(drawThread);
+}
+</script>
+</body>
+</html>
