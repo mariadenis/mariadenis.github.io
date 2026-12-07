@@ -50,11 +50,25 @@ nav a:hover,nav a.on{color:var(--neon)}
 .about .more{width:100%;max-width:1282px;display:flex;justify-content:flex-end}
 .btn{background:var(--darkblue);color:var(--neon);border:0;border-radius:9px;font:700 clamp(18px,1.6vw,22px)/1 "DM Sans",sans-serif;padding:14px 20px;cursor:pointer;min-height:50px}
 .btn:hover{background:var(--blackblue)}
-.extra{width:100%;max-width:1282px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;border-top:2px solid var(--blackblue);padding-top:24px}
-.extra[hidden]{display:none}
-.extra h3{font:700 22px/1.2 "DM Sans",sans-serif;margin:0 0 8px}
-.extra ul{margin:0;padding-left:20px;font-size:18px}
-.extra li{margin-bottom:6px}
+.bio{background:var(--blackblue);border-radius:10px;padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(20px,2.5vw,40px);align-items:center;margin-top:20px}
+.bio>img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:18px;display:block}
+.bio p{font-size:clamp(17px,1.4vw,20px);line-height:1.5;margin:0 0 16px}
+.bio .n{color:var(--neon)}
+.obtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.obtn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1.5px solid var(--neon);border-radius:7px;color:var(--neon);font-weight:700;font-size:16px;text-decoration:none}
+.obtn:hover{background:var(--neon);color:var(--blackblue)}
+.skills4{width:100%;max-width:1282px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 36px;margin-top:8px}
+.skills4 h3{font:700 22px/1.2 "DM Sans",sans-serif;margin:0 0 8px}
+.skills4 p{font-size:18px;line-height:1.45}
+.traj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;padding:10px}
+.tcard{background:var(--blackblue);border-radius:20px;padding:28px 26px}
+.tcard h3{font:700 clamp(22px,2vw,28px)/1.1 "DM Sans",sans-serif;margin:6px 0 10px}
+.tcard p{color:var(--grey);margin:0;font-size:17px}
+.certs{margin:8px 10px 0;border:1.5px solid var(--neon);border-radius:20px;padding:26px}
+.certs h3{font:700 22px/1.2 "DM Sans",sans-serif;margin:0 0 10px;color:var(--neon)}
+.certs ul{list-style:none;margin:0;padding:0}
+.certs li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:10px 0;border-top:1px solid #30363d;font-size:17px}
+.certs li span{color:var(--grey)}
 .phead{background:var(--blackblue);border-radius:10px;min-height:132px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 45px}
 .phead h2{font-size:clamp(52px,5vw,75px)}
 .seeall{display:inline-flex;align-items:center;gap:7px;font:700 clamp(18px,1.6vw,22px)/1 "DM Sans",sans-serif;text-decoration:none;min-height:44px}
@@ -79,7 +93,7 @@ nav a:hover,nav a.on{color:var(--neon)}
 .tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tech span{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font:700 14px/1 "DM Sans",sans-serif;color:#fff}
 .contact{background:var(--neon);color:var(--blackblue);border-radius:10px;padding:48px;display:flex;justify-content:space-between;gap:32px 64px;flex-wrap:wrap}
-.contact h2{font-size:clamp(84px,9.5vw,141px)}
+.contact h2{font-size:clamp(84px,9.5vw,141px);padding-bottom:12px}
 .contact p{font-size:clamp(19px,1.7vw,25px);max-width:465px;margin:20px 0 0;line-height:1.3}
 .cfields{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:24px;padding:10px 0}
 .follow{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-weight:700;font-size:25px}
@@ -95,12 +109,12 @@ footer{background:var(--blackblue);border-radius:20px 20px 0 0;padding:54px 50px
 .logo{width:clamp(160px,19vw,280px);height:auto}
 .motto{text-align:right}
 .motto p{margin:0}
-.motto .display{font-size:clamp(56px,7.5vw,111px);line-height:.879;color:var(--white)}
+.motto .display{font-size:clamp(48px,6vw,92px);line-height:.879;color:var(--white)}
 .motto .display .g{color:var(--grey2);font-weight:500}
 .motto .display .n{color:var(--neon)}
 .motto small{display:block;margin-top:10px;color:#636b73;font-weight:600;font-size:20px}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr);padding:0}.extra{grid-template-columns:minmax(0,1fr)}.contact{padding:32px 22px}.cfields{align-items:flex-start}.follow{align-items:flex-start}.mail{text-align:left}footer{padding:36px 22px}.motto{text-align:left}.phead{padding:20px 22px}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skills4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr);padding:0}.bio,.traj{grid-template-columns:minmax(0,1fr)}.bio>img{aspect-ratio:4/5}.skills4{grid-template-columns:minmax(0,1fr)}.traj{padding:0}.certs{margin:8px 0 0}.contact{padding:32px 22px}.cfields{align-items:flex-start}.follow{align-items:flex-start}.mail{text-align:left}footer{padding:36px 22px}.motto{text-align:left}.phead{padding:20px 22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row.a,.row.b{animation:none}.card{transition:none}.card:hover,.social a:hover{transform:none}}
 </style>
 </head>
@@ -112,6 +126,7 @@ footer{background:var(--blackblue);border-radius:20px 20px 0 0;padding:54px 50px
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#outros">Outros trabalhos</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
   </nav>
@@ -132,30 +147,30 @@ footer{background:var(--blackblue);border-radius:20px 20px 0 0;padding:54px 50px
     </div>
   </header>
 
-  <section class="about" id="sobre">
-    <h2 class="display">Sobre</h2>
-    <p>Oi! Eu sou a Maria Eduarda Denis Duarte Marques, estudante de Engenharia de Software na UnB, campus Gama. Gosto de software que mostra de onde vem cada resposta: ajudei a construir um robô que estima a propensão de uma notícia ser desinformação, um verificador de faturas de energia que cita a norma de cada cobrança e um sistema que acompanha as metas de uma ONG de Brasília. Trabalho do requisito escrito com o cliente até o código testado, e me interesso por PLN em português, IA auditável e acessibilidade.</p>
-    <div class="extra" id="extra" hidden>
+  <section id="sobre" aria-labelledby="t-sobre">
+    <div class="phead"><h2 class="display" id="t-sobre">Sobre</h2></div>
+    <div class="bio">
+      <img src="assets/maria-eduarda.jpg" alt="Foto de Maria Eduarda sorrindo, com a camiseta do projeto Meninas Velozes" width="667" height="1000">
       <div>
-        <h3>Como eu trabalho</h3>
-        <ul>
-          <li>Prova antes de sentença: mostrar as fontes e deixar a decisão com quem usa.</li>
-          <li>Privacidade desde o começo: dado real fora do Git, segredos vigiados no CI.</li>
-          <li>Requisitos rastreáveis até a issue, o pull request e o teste.</li>
-          <li>Validar com quem vai usar antes de prometer números.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Ferramentas</h3>
-        <ul>
-          <li>Requisitos e produto: histórias de usuário, BPMN, personas, Scrum e XP.</li>
-          <li>Back-end e IA: Python, FastAPI, TypeScript, NestJS, PostgreSQL, LLMs locais.</li>
-          <li>Front-end: React, Next.js, Tailwind, Figma, WCAG.</li>
-          <li>Qualidade: pytest, Jest, Playwright, GitHub Actions, Docker.</li>
-        </ul>
+        <p>Sou estudante do 6º semestre de <span class="n">Engenharia de Software na Universidade de Brasília</span>, com conclusão prevista para 2028. Meu foco é <span class="n">qualidade de software, acessibilidade digital e engenharia de dados</span>.</p>
+        <p>Gosto de software que mostra de onde vem cada resposta: ajudei a construir um robô que estima a propensão de uma notícia ser desinformação, um verificador de faturas de energia que cita a norma de cada cobrança e um sistema que acompanha as metas de uma ONG de Brasília. Já fui <span class="n">Scrum Master</span> de uma plataforma de dados públicos, sou <span class="n">monitora de Interação Humano-Computador</span> na UnB e participo do <span class="n">IEEE Women in Engineering</span> e do projeto Meninas Velozes.</p>
+        <p>Trabalho do requisito escrito com o cliente até o código testado, e procuro <span class="n">estágio, pesquisa ou projeto</span> onde eu possa aprender e contribuir.</p>
+        <div class="obtns">
+          <a class="obtn" href="#contato">Fale comigo</a>
+          <a class="obtn" href="https://www.linkedin.com/in/maria-eduarda-denis">LinkedIn</a>
+        </div>
       </div>
     </div>
-    <div class="more"><button class="btn" id="moreBtn" aria-expanded="false" aria-controls="extra">Mais...</button></div>
+  </section>
+
+  <section class="about" aria-labelledby="t-faco">
+    <h2 class="display" id="t-faco">O que eu faço</h2>
+    <div class="skills4">
+      <div><h3>Qualidade e acessibilidade</h3><p>Auditoria de acessibilidade pela WCAG e pela NBR 17225, IHC, prototipagem no Figma e automação de testes com Katalon, Playwright, Jest e pytest.</p></div>
+      <div><h3>Dados e IA</h3><p>Python, Pandas, Plotly e Streamlit; orquestração com Apache Airflow e painéis no Superset; LLMs locais e integração de APIs.</p></div>
+      <div><h3>Desenvolvimento</h3><p>C, C++, JavaScript, TypeScript, HTML e CSS; React e Next.js no front; NestJS, FastAPI e PostgreSQL no back.</p></div>
+      <div><h3>Processo</h3><p>Scrum e XP, GitFlow, histórias de usuário e BPMN, documentação técnica, Docker e GitHub Actions.</p></div>
+    </div>
   </section>
 
   <section id="projetos" aria-labelledby="t-proj">
@@ -172,6 +187,24 @@ footer{background:var(--blackblue);border-radius:20px 20px 0 0;padding:54px 50px
       <a class="seeall" href="https://github.com/mariadenis">GitHub <img src="assets/icones/seta-direita.svg" alt="" width="22" height="22"></a>
     </div>
     <div class="grid" id="others"></div>
+  </section>
+
+  <section id="trajetoria" aria-labelledby="t-traj">
+    <div class="phead"><h2 class="display" id="t-traj">Trajetória</h2></div>
+    <div class="traj">
+      <article class="tcard"><div class="cat">Monitoria</div><h3>Interação Humano-Computador, UnB</h3><p>Oriento estudantes em design de interface e faço auditorias de acessibilidade web segundo a WCAG e a NBR.</p></article>
+      <article class="tcard"><div class="cat">Comunidade</div><h3>IEEE Women in Engineering</h3><p>Membro ativo em iniciativas de liderança e de representatividade feminina na engenharia e na tecnologia.</p></article>
+      <article class="tcard"><div class="cat">Extensão</div><h3>Meninas Velozes</h3><p>Projeto de extensão universitária em que trabalho numa equipe multidisciplinar em soluções técnicas de engenharia.</p></article>
+      <article class="tcard"><div class="cat">Voluntariado</div><h3>Game Jam Darcy 2024 e M²ICE</h3><p>Suporte técnico na game jam e atuação no projeto que incentiva a participação feminina nas ciências exatas.</p></article>
+    </div>
+    <div class="certs">
+      <h3>Certificações e competições</h3>
+      <ul>
+        <li><b>PrograMaria Sprint: Agentes de IA</b><span>formação de 40 horas</span></li>
+        <li><b>Engenharia e Empreendedorismo</b><span>2025</span></li>
+        <li><b>II Competição Feminina de Programação da UnB</b><span>2023</span></li>
+      </ul>
+    </div>
   </section>
 
   <section class="contact" id="contato">
@@ -209,7 +242,7 @@ footer{background:var(--blackblue);border-radius:20px 20px 0 0;padding:54px 50px
   const T = {
     py: ['Py', '#3776ab'], ts: ['TS', '#3178c6'], js: ['JS', '#c9a400'], nx: ['Nx', '#000'], nest: ['Ne', '#e0234e'],
     pg: ['Pg', '#336791'], llm: ['IA', '#6d28d9'], tg: ['Tg', '#229ed9'], gh: ['CI', '#24292f'], html: ['H5', '#e34f26'],
-    css: ['C3', '#1572b6'], fig: ['Fi', '#a259ff'], c: ['C', '#5c6bc0'], st: ['St', '#ff4b4b'], doc: ['Md', '#4a5568'], api: ['Fa', '#009688']
+    css: ['C3', '#1572b6'], fig: ['Fi', '#a259ff'], c: ['C', '#5c6bc0'], st: ['St', '#ff4b4b'], dk: ['Dk', '#1d63ed'], af: ['Af', '#017cee'], ss: ['Ss', '#20a7c9'], doc: ['Md', '#4a5568'], api: ['Fa', '#009688']
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const featured = [
@@ -224,24 +257,24 @@ footer{background:var(--blackblue);border-radius:20px 20px 0 0;padding:54px 50px
      m: 'modalidades e inscrições na API, formulário público com aviso de dados e as telas com testes.', k: ['ts', 'nest', 'pg', 'nx']}
   ];
   const others = [
-    {t: 'Auditor de Acessibilidade', c: 'Extensão do Chrome', g: 'g2', img: 'acessibilidade', url: 'https://github.com/UnB-IHC/IHC_2025.2_Grupo02',
-     d: 'Parte do GG2 Pocket (IHC, UnB): audita a página aberta com critérios da WCAG 2.2 e da ABNT NBR 17225.',
-     m: 'validação de botões, links sem sublinhado e a nova interface com retorno visual.', k: ['js', 'html', 'css']},
+    {t: 'Auditor de Acessibilidade', c: 'Acessibilidade web', g: 'g2', img: 'acessibilidade', url: 'https://github.com/UnB-IHC/IHC_2025.2_Grupo02',
+     d: 'Plugin GG2 (IHC, UnB): extensão do Chrome que audita a página aberta com critérios da WCAG 2.2 e da ABNT NBR 17225.',
+     m: 'análise de interfaces pela WCAG e pela NBR, validação de botões, links sem sublinhado e a nova interface com retorno visual.', k: ['js', 'html', 'css']},
+    {t: 'GovInsights', c: 'Scrum Master', g: 'g1', img: 'govinsights', url: 'https://unb-mds.github.io/2025-1-GovInsights/',
+     d: 'Plataforma de dados financeiros públicos do IPEA, com dashboards e relatórios gerados por IA (MDS, UnB).',
+     m: 'conduzi o Scrum, com backlog e sprints no GitHub Projects, e trabalhei nos dashboards em Streamlit e nos relatórios automáticos com PLN.', k: ['py', 'st', 'llm']},
+    {t: 'Infraestrutura GovHub BR', c: 'Engenharia de dados', g: 'g3', img: 'govhub', url: 'https://gov-hub.io/',
+     d: 'Plataforma que reúne contratos, orçamento e pessoal da gestão pública numa só leitura.',
+     m: 'ambiente com Docker e gerência de configuração, fluxos no Apache Airflow e painéis no Superset.', k: ['dk', 'af', 'ss', 'py']},
     {t: 'Web scraping e notícias', c: 'Material didático', g: 'g4', img: 'webscraping', url: 'https://github.com/mariadenis/webscraping-fakenews',
      d: 'Cinco aulas para iniciantes rastrearem como uma notícia circulou na web e montarem a linha do tempo das publicações.',
      m: 'todo o material, as aulas e o rastreador em Python.', k: ['py']},
-    {t: 'GovInsights', c: 'Dados públicos', g: 'g1', img: 'govinsights', url: 'https://unb-mds.github.io/2025-1-GovInsights/',
-     d: 'Plataforma de dados financeiros públicos do IPEA com dashboards e relatórios em linguagem natural (MDS, UnB).',
-     m: 'documentação, atas e revisões de sprint.', k: ['py', 'st', 'doc']},
     {t: 'Lash Designer', c: 'Landing page', g: 'g4', img: 'lash', url: 'https://mariadenis.github.io/lashdesigner_web/',
      d: 'Identidade em bronze, preto e branco, protótipo no Figma e site para apresentar serviços e agendar horários.',
      m: 'design e código.', k: ['fig', 'html', 'css', 'js']},
-    {t: 'Doce Encanto', c: 'Landing page', g: 'g3', img: 'doce-encanto', url: 'https://mariadenis.github.io/doce-encanto-lp/',
-     d: 'Página de pedidos de uma confeitaria, com carrinho e envio pelo WhatsApp, feita para estudar HTML, CSS e JavaScript.',
-     m: 'design e código.', k: ['html', 'css', 'js']},
-    {t: 'Verificação modular', c: 'Matemática Discreta 2', g: 'g5', img: 'md2', url: 'https://github.com/mariadenis/MD2',
-     d: 'Programa em C que testa primalidade, calcula inverso modular por Euclides estendido e aplica Fermat ou Euler na exponenciação modular.',
-     m: 'código e documentação.', k: ['c']}
+    {t: 'Doce Encanto', c: 'Front-end', g: 'g3', img: 'doce-encanto', url: 'https://mariadenis.github.io/doce-encanto-lp/',
+     d: 'Landing page comercial de uma confeitaria, com foco em UX, carrinho de compras e envio do pedido pelo WhatsApp.',
+     m: 'interface e a lógica do carrinho em JavaScript.', k: ['html', 'css', 'js']}
   ];
   const card = p => `<a class="card" href="${esc(p.url)}">
       <div class="banner ${p.g}"><img src="assets/projetos/${esc(p.img)}.jpg" alt="Página do projeto ${esc(p.t)}" loading="lazy" width="424" height="229"></div>
@@ -260,14 +293,6 @@ footer{background:var(--blackblue);border-radius:20px 20px 0 0;padding:54px 50px
   fill(document.getElementById('rowA'), 'Engenharia de Software');
   fill(document.getElementById('rowB'), 'Requisitos e IA');
 
-  const btn = document.getElementById('moreBtn');
-  const extra = document.getElementById('extra');
-  btn.addEventListener('click', () => {
-    const open = extra.hidden;
-    extra.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
-    btn.textContent = open ? 'Menos' : 'Mais...';
-  });
 }
 </script>
 </body>
